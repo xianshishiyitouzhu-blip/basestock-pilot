@@ -1,0 +1,34 @@
+{
+  "name": "basestock-pilot",
+  "version": "1.0.0",
+  "description": "Autonomous 24/7 Tokenized-Equity Basis, ERC-8056 Multiplier & Rebalancing Agent on Base (Stocks Maxxing Season)",
+  "type": "module",
+  "main": "src/server.mjs",
+  "bin": {
+    "basestock-pilot": "src/cli.mjs",
+    "basestock-pilot-mcp": "src/mcp-server.mjs"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "cli": "node src/cli.mjs",
+    "mcp": "node src/mcp-server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:live": "node test/live.smoke.mjs"
+  },
+  "keywords": [
+    "base",
+    "tokenized-stocks",
+    "b20",
+    "erc-8056",
+    "erc-8021",
+    "builder-codes",
+    "ai-agent",
+    "mcp",
+    "defi",
+    "chainlink"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BaseStock Pilot — Autonomous 24/7 Tokenized-Equity Agent on Base</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark" aria-hidden="true">
+        <span class="logo-ring"></span>
+      </div>
+      <div>
+        <div class="brand-title">BaseStock Pilot <span class="badge-blue">BASE MAINNET • 8453</span></div>
+        <div class="brand-sub">Autonomous 24/7 Tokenized-Equity Basis, ERC-8056 Multiplier &amp; Rebalancing Agent</div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="status-pill" id="statusPill">
+        <span class="dot live"></span>
+        <span id="statusText">Connecting to Base Mainnet...</span>
+      </div>
+      <div class="code-pill" title="Registered via Base Builder Codes Agent API (ERC-8021)">
+        ERC-8021: <strong id="builderCodeText">bc_vnvjip7y</strong>
+      </div>
+      <button class="btn btn-secondary" id="refreshBtn" type="button">Refresh Live</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" id="kpiGrid">
+      <article class="kpi-card">
+        <div class="kpi-label">Active Base Stocks (B20)</div>
+        <div class="kpi-value" id="kpiStocks">—</div>
+        <div class="kpi-sub" id="kpiStocksSub">Coinbase Tokenized Stocks API</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Chainlink On-Chain NAV Feeds</div>
+        <div class="kpi-value" id="kpiNavFeeds">—</div>
+        <div class="kpi-sub">Verified live via Base RPC</div>
+      </article>
+      <article class="kpi-card highlight">
+        <div class="kpi-label">Peak Live DEX vs NAV Basis</div>
+        <div class="kpi-value" id="kpiTopBasis">—</div>
+        <div class="kpi-sub" id="kpiTopBasisSub">24/7 DEX vs Chainlink NAV</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">24h Base DEX Volume</div>
+        <div class="kpi-value" id="kpiVolume">—</div>
+        <div class="kpi-sub" id="kpiLiqSub">Aerodrome + Uniswap pools</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">ERC-8056 Multipliers &ne; 1x</div>
+        <div class="kpi-value" id="kpiMults">—</div>
+        <div class="kpi-sub">Live splits &amp; dividend reinvestment</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Circuit Breakers</div>
+        <div class="kpi-value" id="kpiSafety">—</div>
+        <div class="kpi-sub">Paused-feature &amp; liquidity guard</div>
+      </article>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="scanner" type="button">24/7 Basis &amp; B20 Scanner</button>
+      <button class="tab" data-tab="agent" type="button">Autonomous Agent Rebalancer</button>
+      <button class="tab" data-tab="wallet" type="button">Live balanceOfUI() Inspector</button>
+      <button class="tab" data-tab="erc8021" type="button">ERC-8021 &amp; MCP Studio</button>
+    </nav>
+
+    <!-- TAB 1: BASIS & B20 SCANNER -->
+    <section class="panel active" id="tab-scanner">
+      <div class="panel-head">
+        <div>
+          <h2>Live Chainlink On-Chain NAV vs Base 24/7 DEX Basis</h2>
+          <p class="muted">Direct Base Mainnet RPC <code>latestRoundData()</code> + B20 <code>uiMultiplier()</code> / <code>totalSupplyUI()</code> cross-checked against Aerodrome &amp; Uniswap pools.</p>
+        </div>
+        <div class="controls-row">
+          <input type="text" id="scannerSearch" class="input" placeholder="Search 236+ Base stocks (e.g. NVDA, SpaceX, ISIN)..." />
+          <label class="check-label"><input type="checkbox" id="filterNavOnly" checked /> NAV Feeds Only</label>
+          <label class="check-label"><input type="checkbox" id="filterMultOnly" /> Multiplier &ne; 1x</label>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Asset</th>
+              <th>Chainlink NAV</th>
+              <th>Base DEX Price</th>
+              <th>Basis (bps)</th>
+              <th>Oracle Regime</th>
+              <th>B20 Multiplier &amp; UI Drift</th>
+              <th>Liquidity / 24h Vol</th>
+              <th>Signal</th>
+              <th>Verify</th>
+            </tr>
+          </thead>
+          <tbody id="scannerBody">
+            <tr><td colspan="9" class="loading-cell">Fetching live Base Mainnet RPC &amp; Coinbase Tokenized Stocks API...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: AUTONOMOUS AGENT REBALANCER -->
+    <section class="panel" id="tab-agent">
+      <div class="panel-head">
+        <div>
+          <h2>Autonomous Research-to-Portfolio Rebalancing Agent</h2>
+          <p class="muted">5-stage deterministic policy loop: Live Research &rarr; Safety Circuit Breakers &rarr; Target Weights &rarr; Unsigned ERC-8021 Calldata &rarr; Auditable Paper Ledger.</p>
+        </div>
+      </div>
+
+      <div class="strategy-grid" id="strategyCards"></div>
+
+      <div class="agent-form card-sub">
+        <div class="field">
+          <label for="treasuryUsd">Treasury Notional (USDC)</label>
+          <input id="treasuryUsd" class="input" type="number" min="50" max="10000000" step="500" value="10000" />
+        </div>
+        <div class="field">
+          <label for="maxBuyBasisBps">Max Buy Basis Guard (bps)</label>
+          <input id="maxBuyBasisBps" class="input" type="number" min="-500" max="2000" step="10" value="120" />
+        </div>
+        <div class="field">
+          <label for="minLiquidityUsd">Min DEX Liquidity Floor ($)</label>
+          <input id="minLiquidityUsd" class="input" type="number" min="1000" max="5000000" step="5000" value="25000" />
+        </div>
+        <div class="field">
+          <label for="maxSlippageBps">Max Slippage Tolerance (bps)</label>
+          <input id="maxSlippageBps" class="input" type="number" min="10" max="500" step="10" value="100" />
+        </div>
+        <div class="field">
+          <label for="recipientAddr">Recipient Base Address (Non-Custodial)</label>
+          <input id="recipientAddr" class="input mono" type="text" value="0x6DB3Af20878E02A3cb65486B55e600fE79F551E2" />
+        </div>
+        <div class="field" id="customBasketWrap" style="display:none">
+          <label for="customBasketInput">Custom Weights (e.g. NVDAc:40,SPCXc:30,ANTc:30)</label>
+          <input id="customBasketInput" class="input mono" type="text" value="NVDAc:35,GOOGLc:25,SPCXc:20,ANTc:20" />
+        </div>
+      </div>
+
+      <div class="agent-actions">
+        <button class="btn btn-primary" id="runPlanBtn" type="button">Run Live Agent Plan</button>
+        <button class="btn btn-accent" id="executePaperBtn" type="button">Execute Paper Treasury Cycle</button>
+        <span class="muted small" id="planMeta"></span>
+      </div>
+
+      <div id="agentResult" class="agent-result" style="display:none">
+        <div class="two-col">
+          <div class="card-sub">
+            <h3>Target Allocation &amp; ERC-8056 Share Equivalents</h3>
+            <div id="allocationBars"></div>
+            <div id="blockedBox" class="blocked-box"></div>
+          </div>
+          <div class="card-sub">
+            <h3>5-Stage Agent Reasoning Trace</h3>
+            <ul id="traceList" class="trace-list"></ul>
+          </div>
+        </div>
+
+        <div class="card-sub" style="margin-top:16px">
+          <h3>Unsigned Base Mainnet Calldata (ERC-8021 Attributed: <code id="planBuilderCode">bc_vnvjip7y</code>)</h3>
+          <p class="muted small">Non-custodial: zero private keys stored. Every transaction ends with verified ERC-8021 Schema 0 suffix <code>0x...80218021802180218021802180218021</code>.</p>
+          <div id="txList" class="tx-list"></div>
+        </div>
+      </div>
+
+      <div class="card-sub" style="margin-top:16px">
+        <h3>Autonomous Paper Treasury Ledger (Live-Price Audit Receipts)</h3>
+        <div id="ledgerList" class="muted small">No paper rebalance cycles executed yet. Click "Execute Paper Treasury Cycle" above.</div>
+      </div>
+    </section>
+
+    <!-- TAB 3: LIVE B20 balanceOfUI() WALLET INSPECTOR -->
+    <section class="panel" id="tab-wallet">
+      <div class="panel-head">
+        <div>
+          <h2>Live Base Mainnet ERC-8056 <code>balanceOfUI()</code> Wallet Inspector</h2>
+          <p class="muted">Why naive ERC-20 agents misprice tokenized stocks: Base B20 contracts reflect splits (e.g. <code>SNDKc 8x</code>) and reinvested dividends via <code>uiMultiplier()</code> &amp; <code>balanceOfUI(address)</code>.</p>
+        </div>
+      </div>
+
+      <div class="wallet-bar">
+        <input id="walletInput" class="input mono flex-1" type="text" placeholder="Enter any Base Mainnet 0x address..." value="0xF668e21993f0ACd7ab00BB1cFbAeD0df28A3C8EC" />
+        <button class="btn btn-primary" id="inspectWalletBtn" type="button">Inspect Live On-Chain</button>
+      </div>
+      <div class="preset-chips" id="sampleWalletChips"></div>
+
+      <div id="walletResult" class="card-sub" style="margin-top:14px">
+        <p class="muted">Select a live Base Mainnet pool above or paste any Base <code>0x</code> address to inspect live <code>balanceOf()</code> vs <code>balanceOfUI()</code>.</p>
+      </div>
+    </section>
+
+    <!-- TAB 4: ERC-8021 & MCP STUDIO -->
+    <section class="panel" id="tab-erc8021">
+      <div class="two-col">
+        <div class="card-sub">
+          <h3>Base ERC-8021 Builder Code Encoder &amp; Validator</h3>
+          <p class="muted small">Implements Base's official Schema 0 byte layout: <code>[ascii_codes][len:1B][schema=0x00:1B][0x8021×8:16B]</code>.</p>
+          <div class="field">
+            <label for="ercCodeInput">Builder Code(s) (comma-separated)</label>
+            <input id="ercCodeInput" class="input mono" type="text" value="bc_vnvjip7y" />
+          </div>
+          <div class="field" style="margin-top:10px">
+            <label for="ercCalldataInput">Base Transaction Calldata (0x hex)</label>
+            <input id="ercCalldataInput" class="input mono" type="text" value="0x095ea7b3000000000000000000000000cf77a3ba9a5ca399b7c97c74d54e5b1beb874e43" />
+          </div>
+          <div class="controls-row" style="margin-top:12px">
+            <button class="btn btn-primary" id="encodeErcBtn" type="button">Encode &amp; Verify Suffix</button>
+          </div>
+          <pre id="ercOutput" class="code-box">Click "Encode & Verify Suffix" to generate live ERC-8021 bytes.</pre>
+        </div>
+
+        <div class="card-sub">
+          <h3>Model Context Protocol (MCP) Agent Integration</h3>
+          <p class="muted small">Connect Claude Desktop, Cursor, Bankr, or any MCP-compatible AI agent to BaseStock Pilot's 5 live Base tools (<code>list_base_stocks</code>, <code>scan_nav_basis</code>, <code>inspect_b20_wallet</code>, <code>plan_agent_rebalance</code>, <code>encode_erc8021_attribution</code>).</p>
+          <pre class="code-box">{
+  "mcpServers": {
+    "basestock-pilot": {
+      "command": "node",
+      "args": ["src/mcp-server.mjs"]
+    }
+  }
+}</pre>
+          <h4 style="margin-top:14px">CLI Quickstart</h4>
+          <pre class="code-box">npm start                                   # Launch live web terminal (:8787)
+node src/cli.mjs scan                       # Live Base Mainnet NAV vs DEX scan
+node src/cli.mjs plan --strategy weekend-basis-arb --usd 10000
+node src/cli.mjs wallet 0xF668e21993f0ACd7ab00BB1cFbAeD0df28A3C8EC
+node src/cli.mjs erc8021 bc_vnvjip7y        # Encode &amp; verify ERC-8021 suffix</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>BaseStock Pilot</strong> • Built for <strong>Base Stocks Maxxing Season (Agentic Stock Finance)</strong> • Zero-Dependency Node.js + Live Base Mainnet RPC + Coinbase Tokenized Stocks API + ERC-8056 &amp; ERC-8021.
+    </div>
+    <div class="disclaimer">
+      Compliance Notice: Read-only analytics, research, paper simulation, and non-custodial unsigned calldata tooling only. Does not execute trades, custody assets, offer securities, or enable trading for U.S. persons. Tokenized stock certificates do not confer underlying corporate voting rights; review official ADGM prospectuses linked per asset.
+    </div>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
